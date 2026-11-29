@@ -236,9 +236,13 @@
                   <!-- start section -->
           <div class="container" style="margin-top: 50px;">
               <div class="bg-dark-slate-blue border-radius-6px p-8 md-p-6 sm-p-10 position-relative overflow-hidden" style="background-color: white;">
-                  <div class="row justify-content-center mb-5">
-                      <div class="col-lg-8 text-center" data-anime='{ "el": "childs", "translateY": [30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 300, "easing": "easeOutQuad" }'>
-                          
+                  <div class="row justify-content-center mb-4">
+                      <div class="col-lg-9 text-center" data-anime='{ "el": "childs", "translateY": [30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 300, "easing": "easeOutQuad" }'>
+                          <span class="ps-25px pe-25px pt-5px pb-5px mb-15px text-uppercase fs-12 ls-1px fw-700 border-radius-100px d-inline-block" style="background-color: #EEF2FF; color: #1E3A8A;">Empresario 2027 × KGP FORGE Demo Day 2027</span>
+                          <h2 class="fw-700 ls-minus-1px mb-20px" style="color: #1E2033;">Competition Structure</h2>
+                          <p class="mb-0" style="color: #6B7280; font-size: 16px; line-height: 1.7;">
+                              Empresario 2027 is the flagship national-level startup pitching competition of the Entrepreneurship Cell, IIT Kharagpur, held in integration with KGP FORGE Demo Day 2027. It's a nationwide search for promising ventures and ambitious founders—helping early-stage ideas grow into execution-ready startups through structured mentorship, practical guidance, industry exposure and investor engagement.
+                          </p>
                       </div>
                   </div>
                   
@@ -248,7 +252,7 @@
             position: relative;
             max-width: 1000px;
             margin: 0 auto;
-            padding: 80px 0;
+            padding: 60px 0;
             overflow: hidden;
         }
         .timeline-line {
@@ -286,7 +290,7 @@
             box-shadow: 0 0 10px rgba(30, 58, 138, 0.4);
         }
         .timeline-item {
-            margin-bottom: 100px;
+            margin-bottom: 90px;
             position: relative;
             z-index: 2;
         }
@@ -302,11 +306,20 @@
             margin-right: 25px;
             font-family: inherit; 
         }
+        .timeline-phase-date {
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #5A8503;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
         .timeline-h {
             font-size: 26px;
             font-weight: 700;
             color: #1E2033;
-            margin-bottom: 15px;
+            margin-bottom: 12px;
             letter-spacing: -0.5px;
             font-family: inherit;
         }
@@ -315,6 +328,13 @@
             margin-bottom: 0;
             font-size: 16px;
             line-height: 1.6;
+        }
+        .structure-info-card {
+            background-color: #F8F9FA;
+            border: 1px solid #E5E7EB;
+            border-radius: 8px;
+            padding: 20px 22px;
+            height: 100%;
         }
         @media (max-width: 767px) {
             .timeline-line, .timeline-progress, .timeline-ball {
@@ -339,8 +359,6 @@
             <div class="timeline-ball" id="ball-2"></div>
             <div class="timeline-ball" id="ball-3"></div>
             <div class="timeline-ball" id="ball-4"></div>
-            <div class="timeline-ball" id="ball-5"></div>
-            <div class="timeline-ball" id="ball-6"></div>
 
             <!-- Item 1 -->
             <div class="row timeline-item align-items-center" id="item-1">
@@ -349,8 +367,9 @@
                         <div class="d-flex" style="max-width: 450px;">
                             <div class="timeline-number alt-font">1</div>
                             <div>
-                                <h3 class="timeline-h alt-font">Online Form Submission</h3>
-                                <p class="timeline-p">Register for Empresario 2027 and complete the initial questionnaire to begin Round 1 of the competition.</p>
+                                <span class="timeline-phase-date">Nov 2026 – Jan 2027</span>
+                                <h3 class="timeline-h alt-font">Registration &amp; Preliminary Screening</h3>
+                                <p class="timeline-p">Register on Unstop and submit your startup details, proposed solution, product information and execution plan. Entries are judged on innovation, feasibility, problem relevance, execution potential and the founding team. 30–35 startups are shortlisted.</p>
                             </div>
                         </div>
                     </div>
@@ -366,8 +385,9 @@
                     <div class="d-flex" style="max-width: 450px;">
                         <div class="timeline-number alt-font">2</div>
                         <div>
-                            <h3 class="timeline-h alt-font">Early Bird Registration</h3>
-                            <p class="timeline-p">Early applicants receive exclusive benefits like extended online mentorship, giving them a head start in refining their startup business models.</p>
+                            <span class="timeline-phase-date">Jan – Feb 2027</span>
+                            <h3 class="timeline-h alt-font">Mentorship &amp; Startup Development</h3>
+                            <p class="timeline-p">Shortlisted teams work with mentors on their product, customers, execution, finances, team and fundraising readiness. Their progress is assessed along the way.</p>
                         </div>
                     </div>
                 </div>
@@ -381,8 +401,9 @@
                         <div class="d-flex" style="max-width: 450px;">
                             <div class="timeline-number alt-font">3</div>
                             <div>
-                                <h3 class="timeline-h alt-font">Regular Registration</h3>
-                                <p class="timeline-p">Teams registering after the early bird deadline can still participate and access all key phases of Empresario's startup competition.</p>
+                                <span class="timeline-phase-date">Feb – Mar 2027</span>
+                                <h3 class="timeline-h alt-font">Pitch Preparation &amp; Final Evaluation</h3>
+                                <p class="timeline-p">Teams attend master sessions and practice pitches, then present to an expert jury of entrepreneurs, investors and domain specialists. About 25 finalists are selected.</p>
                             </div>
                         </div>
                     </div>
@@ -398,46 +419,131 @@
                     <div class="d-flex" style="max-width: 450px;">
                         <div class="timeline-number alt-font">4</div>
                         <div>
-                            <h3 class="timeline-h alt-font">Mentorship</h3>
-                            <p class="timeline-p">Shortlisted startups will receive personalized mentorship from industry experts to help enhance and polish their business ideas.</p>
+                            <span class="timeline-phase-date">March 2027</span>
+                            <h3 class="timeline-h alt-font">Grand Finale</h3>
+                            <p class="timeline-p">Finalists pitch live and demo their products at IIT Kharagpur Research Park, Kolkata, as part of KGP FORGE Demo Day 2027. The finale includes investor one-on-ones, networking and awards for outstanding startups.</p>
                         </div>
                     </div>
                 </div>
                 <div class="reference-point position-absolute top-50 start-50 translate-middle w-0 h-0" style="z-index: 1;" id="point-4"></div>
             </div>
 
-            <!-- Item 5 -->
-            <div class="row timeline-item align-items-center" id="item-5">
-                <div class="col-md-6 pe-md-5">
-                    <div class="d-flex justify-content-end text-start">
-                        <div class="d-flex" style="max-width: 450px;">
-                            <div class="timeline-number alt-font">5</div>
-                            <div>
-                                <h3 class="timeline-h alt-font">Final Submission</h3>
-                                <p class="timeline-p">After the mentorship phase, teams must submit their final pitch decks, reflecting the improved and validated business model.</p>
-                            </div>
-                        </div>
+        </div>
+    </div>
+
+    <!-- What Participants Get -->
+    <div class="col-12 mt-5 pt-4" style="border-top: 1px solid #E5E7EB;">
+        <div class="text-center mb-4">
+            <h3 class="fw-700 ls-minus-1px mb-10px" style="color: #1E2033;">What Participants Get</h3>
+            <p class="mb-0" style="color: #6B7280;">Structured support, mentorship, and direct investor access for promising ventures</p>
+        </div>
+        <div class="row row-cols-1 row-cols-md-2 g-4">
+            <div class="col">
+                <div class="structure-info-card">
+                    <div class="d-flex align-items-start">
+                        <i class="bi bi-building-check fs-22 me-15px mt-1" style="color: #1E3A8A;"></i>
+                        <p class="mb-0" style="color: #4B5563; font-size: 15px; line-height: 1.6;">One year of free incubation support for selected startups, which can be extended into a second and third year based on performance.</p>
                     </div>
                 </div>
-                <div class="col-md-6 d-none d-md-block"></div>
-                <div class="reference-point position-absolute top-50 start-50 translate-middle w-0 h-0" style="z-index: 1;" id="point-5"></div>
             </div>
-
-            <!-- Item 6 -->
-            <div class="row timeline-item align-items-center" id="item-6">
-                <div class="col-md-6 d-none d-md-block"></div>
-                <div class="col-md-6 ps-md-5 text-start">
-                    <div class="d-flex" style="max-width: 450px;">
-                        <div class="timeline-number alt-font">6</div>
-                        <div>
-                            <h3 class="timeline-h alt-font">Grand Finale</h3>
-                            <p class="timeline-p">Top teams will pitch their startups live to a panel of VCs, angel investors, and business leaders at the finale in Kolkata.</p>
-                        </div>
+            <div class="col">
+                <div class="structure-info-card">
+                    <div class="d-flex align-items-start">
+                        <i class="bi bi-people fs-22 me-15px mt-1" style="color: #1E3A8A;"></i>
+                        <p class="mb-0" style="color: #4B5563; font-size: 15px; line-height: 1.6;">Structured mentorship from experienced founders, investors, industry professionals and domain experts—covering product development, customer validation, execution strategy, financial planning, team building and funding readiness.</p>
                     </div>
                 </div>
-                <div class="reference-point position-absolute top-50 start-50 translate-middle w-0 h-0" style="z-index: 1;" id="point-6"></div>
             </div>
+            <div class="col">
+                <div class="structure-info-card">
+                    <div class="d-flex align-items-start">
+                        <i class="bi bi-mic fs-22 me-15px mt-1" style="color: #1E3A8A;"></i>
+                        <p class="mb-0" style="color: #4B5563; font-size: 15px; line-height: 1.6;">Master sessions on pitching, storytelling and investor communication, plus practice pitches with mentors.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="structure-info-card">
+                    <div class="d-flex align-items-start">
+                        <i class="bi bi-graph-up-arrow fs-22 me-15px mt-1" style="color: #1E3A8A;"></i>
+                        <p class="mb-0" style="color: #4B5563; font-size: 15px; line-height: 1.6;">A chance to pitch live before venture capitalists, angel investors and industry leaders at KGP FORGE Demo Day 2027, with one-to-one investor meetings.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="structure-info-card">
+                    <div class="d-flex align-items-start">
+                        <i class="bi bi-airplane fs-22 me-15px mt-1" style="color: #1E3A8A;"></i>
+                        <p class="mb-0" style="color: #4B5563; font-size: 15px; line-height: 1.6;">Travel support for the top 15 teams to attend the in-person finale.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="structure-info-card">
+                    <div class="d-flex align-items-start">
+                        <i class="bi bi-diagram-3 fs-22 me-15px mt-1" style="color: #1E3A8A;"></i>
+                        <p class="mb-0" style="color: #4B5563; font-size: 15px; line-height: 1.6;">Connections to funding opportunities, grants, pilot projects, industry partners and the IIT Kharagpur alumni network.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
+    <!-- What the Jury Looks For -->
+    <div class="col-12 mt-5 pt-4" style="border-top: 1px solid #E5E7EB;">
+        <div class="text-center mb-4">
+            <h3 class="fw-700 ls-minus-1px mb-10px" style="color: #1E2033;">What the Jury Looks For</h3>
+            <p class="mb-0" style="color: #6B7280;">Key evaluation criteria assessed across preliminary screening, mentorship reviews and the Grand Finale</p>
+        </div>
+        <div class="row row-cols-1 row-cols-md-2 g-3">
+            <div class="col">
+                <div class="d-flex align-items-center p-3 border-radius-6px" style="background-color: #F8F9FA; border: 1px solid #E5E7EB;">
+                    <i class="fa-solid fa-circle-check me-12px" style="color: #5A8503;"></i>
+                    <span style="color: #1E2033; font-weight: 500;">Relevance of the problem and strength of the solution</span>
+                </div>
+            </div>
+            <div class="col">
+                <div class="d-flex align-items-center p-3 border-radius-6px" style="background-color: #F8F9FA; border: 1px solid #E5E7EB;">
+                    <i class="fa-solid fa-circle-check me-12px" style="color: #5A8503;"></i>
+                    <span style="color: #1E2033; font-weight: 500;">Product development and technical implementation</span>
+                </div>
+            </div>
+            <div class="col">
+                <div class="d-flex align-items-center p-3 border-radius-6px" style="background-color: #F8F9FA; border: 1px solid #E5E7EB;">
+                    <i class="fa-solid fa-circle-check me-12px" style="color: #5A8503;"></i>
+                    <span style="color: #1E2033; font-weight: 500;">Customer discovery and market validation</span>
+                </div>
+            </div>
+            <div class="col">
+                <div class="d-flex align-items-center p-3 border-radius-6px" style="background-color: #F8F9FA; border: 1px solid #E5E7EB;">
+                    <i class="fa-solid fa-circle-check me-12px" style="color: #5A8503;"></i>
+                    <span style="color: #1E2033; font-weight: 500;">Actual progress and ability to execute</span>
+                </div>
+            </div>
+            <div class="col">
+                <div class="d-flex align-items-center p-3 border-radius-6px" style="background-color: #F8F9FA; border: 1px solid #E5E7EB;">
+                    <i class="fa-solid fa-circle-check me-12px" style="color: #5A8503;"></i>
+                    <span style="color: #1E2033; font-weight: 500;">Founding team strength</span>
+                </div>
+            </div>
+            <div class="col">
+                <div class="d-flex align-items-center p-3 border-radius-6px" style="background-color: #F8F9FA; border: 1px solid #E5E7EB;">
+                    <i class="fa-solid fa-circle-check me-12px" style="color: #5A8503;"></i>
+                    <span style="color: #1E2033; font-weight: 500;">Revenue potential and financial planning</span>
+                </div>
+            </div>
+            <div class="col">
+                <div class="d-flex align-items-center p-3 border-radius-6px" style="background-color: #F8F9FA; border: 1px solid #E5E7EB;">
+                    <i class="fa-solid fa-circle-check me-12px" style="color: #5A8503;"></i>
+                    <span style="color: #1E2033; font-weight: 500;">Scalability, commercialisation and long-term sustainability</span>
+                </div>
+            </div>
+            <div class="col">
+                <div class="d-flex align-items-center p-3 border-radius-6px" style="background-color: #F8F9FA; border: 1px solid #E5E7EB;">
+                    <i class="fa-solid fa-circle-check me-12px" style="color: #5A8503;"></i>
+                    <span style="color: #1E2033; font-weight: 500;">Pitching ability and readiness for investors</span>
+                </div>
+            </div>
         </div>
     </div>
 </div>
@@ -478,135 +584,92 @@
                   <!-- start timeline section -->
       <div class="container bg-dark-slate-blue border-radius-6px p-8 md-p-6 sm-p-10 position-relative overflow-hidden" style="background-color: white; margin-top: 50px;">
         <div class="row mb-7 sm-mb-50px">
-          <h2 class="fw-600" style="text-align: center; color: #1E2033;">Timeline</h2>
+          <h2 class="fw-600" style="text-align: center; color: #1E2033;">Stages &amp; Timeline</h2>
         </div>
-        <div class="row mb-6 sm-mb-30px">
+        <div class="row mb-4 sm-mb-30px">
           <div
             class="col-12"
             data-anime='{ "el": "childs", "translateY": [30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 300, "easing": "easeOutQuad" }'>
-          <!--Timeline element-->
+
+            <!--Timeline element 1-->
             <div
               class="row align-items-center pt-40px g-0 pb-40px border-top border-bottom border-color-transparent-white-light position-relative">
-              <div class="col-md-1 text-start text-md-center sm-mb-20px">
-                <i class="fa-regular fa-calendar-days" style="margin-right: 10px; margin-left: 4px; transform: scale(1.2); color: #5A8503"></i>
-                <span class="fs-18 alt-font fw-600" style="color:#1E2033">21/07/25</span>
+              <div class="col-md-3 text-start sm-mb-20px pe-md-3">
+                <div class="d-flex align-items-center mb-1">
+                  <i class="fa-regular fa-calendar-days" style="margin-right: 10px; transform: scale(1.2); color: #5A8503"></i>
+                  <span class="fs-18 alt-font fw-600" style="color:#1E2033">01 Dec – 07 Dec 2026</span>
+                </div>
+                <span class="fs-13 d-block" style="color: #6B7280; padding-left: 26px;">01 Dec 26, 06:00 PM IST &rarr; 07 Dec 26, 11:59 AM IST</span>
               </div>
-              <div class="col-md-5 offset-md-1 d-flex align-items-center sm-mb-20px">
-                <span class=" fw-500 fs-30" style="color: #1E2033;">Empresario launches</span>
+              <div class="col-md-4 d-flex align-items-center sm-mb-20px pe-md-3">
+                <span class="fw-500 fs-30" style="color: #1E2033; line-height: 1.2;">Initial Screening</span>
               </div>
               <div class="col-md-5 last-paragraph-no-margin">
-                <p>The official launch of Empresario. A significant milestone marking the beginning of the journey for aspiring entrepreneurs.</p>
+                <p>The teams are required to complete a brief questionnaire outlining their idea, proposed solution, product information and execution plans.</p>
               </div>
             </div>
-            
-          <!--Timeline element-->
-          <div
-          class="row align-items-center pt-40px g-0 pb-40px border-top border-bottom border-color-transparent-white-light position-relative">
-          <div class="col-md-1 text-start text-md-center sm-mb-20px">
-            <i class="fa-regular fa-calendar-days" style="margin-right: 10px; margin-left: 4px; transform: scale(1.2); color: #5A8503"></i>
-            <span class="fs-18 alt-font fw-600" style="color:#1E2033">14/09/25</span>
+
+            <!--Timeline element 2-->
+            <div
+              class="row align-items-center pt-40px g-0 pb-40px border-top border-bottom border-color-transparent-white-light position-relative">
+              <div class="col-md-3 text-start sm-mb-20px pe-md-3">
+                <div class="d-flex align-items-center mb-1">
+                  <i class="fa-regular fa-calendar-days" style="margin-right: 10px; transform: scale(1.2); color: #5A8503"></i>
+                  <span class="fs-18 alt-font fw-600" style="color:#1E2033">08 Dec – 15 Dec 2026</span>
+                </div>
+                <span class="fs-13 d-block" style="color: #6B7280; padding-left: 26px;">08 Dec 26, 12:00 AM IST &rarr; 15 Dec 26, 11:59 PM IST</span>
+              </div>
+              <div class="col-md-4 d-flex align-items-center sm-mb-20px pe-md-3">
+                <span class="fw-500 fs-30" style="color: #1E2033; line-height: 1.2;">Pitch Deck Submission</span>
+              </div>
+              <div class="col-md-5 last-paragraph-no-margin">
+                <p>The teams have to submit their final business idea in a prescribed format. The selected teams will move on to the mentorship round.</p>
+              </div>
+            </div>
+
+            <!--Timeline element 3-->
+            <div
+              class="row align-items-center pt-40px g-0 pb-40px border-top border-bottom border-color-transparent-white-light position-relative">
+              <div class="col-md-3 text-start sm-mb-20px pe-md-3">
+                <div class="d-flex align-items-center mb-1">
+                  <i class="fa-regular fa-calendar-days" style="margin-right: 10px; transform: scale(1.2); color: #5A8503"></i>
+                  <span class="fs-18 alt-font fw-600" style="color:#1E2033">15 Dec 2026 – 13 Mar 2027</span>
+                </div>
+                <span class="fs-13 d-block" style="color: #6B7280; padding-left: 26px;">15 Dec 26, 11:59 PM IST &rarr; 13 Mar 27, 11:59 PM IST</span>
+              </div>
+              <div class="col-md-4 d-flex align-items-center sm-mb-20px pe-md-3">
+                <span class="fw-500 fs-30" style="color: #1E2033; line-height: 1.2;">Mentorship</span>
+              </div>
+              <div class="col-md-5 last-paragraph-no-margin">
+                <p>Gain exclusive access to valuable mentorship and guidance from top venture capitalists and leading investors who will help you refine your idea, strengthen your pitch, and accelerate your startup's growth.</p>
+              </div>
+            </div>
+
+            <!--Timeline element 4-->
+            <div
+              class="row align-items-center pt-40px g-0 pb-40px border-top border-bottom border-color-transparent-white-light position-relative">
+              <div class="col-md-3 text-start sm-mb-20px pe-md-3">
+                <div class="d-flex align-items-center mb-1">
+                  <i class="fa-regular fa-calendar-days" style="margin-right: 10px; transform: scale(1.2); color: #5A8503"></i>
+                  <span class="fs-18 alt-font fw-600" style="color:#1E2033">13 Mar 2027</span>
+                </div>
+                <span class="fs-13 d-block" style="color: #6B7280; padding-left: 26px;">13 Mar 27, 10:00 AM IST &rarr; 05:00 PM IST</span>
+              </div>
+              <div class="col-md-4 d-flex align-items-center sm-mb-20px pe-md-3">
+                <span class="fw-500 fs-30" style="color: #1E2033; line-height: 1.2;">Empresario Grand Finale</span>
+              </div>
+              <div class="col-md-5 last-paragraph-no-margin">
+                <p>The final shortlisted teams will present their final pitch in front of the judging panel at the Empresario Grand Finale 2027, held at IIT Kharagpur Research Park, Kolkata, as part of KGP FORGE Demo Day 2027.</p>
+              </div>
+            </div>
+
           </div>
-          <div class="col-md-5 offset-md-1 d-flex align-items-center sm-mb-20px">
-            <span class=" fw-500 fs-30" style="color: #1E2033;">Early Bird Deadline</span>
+        </div>
+        <div class="row mt-4">
+          <div class="col-12 text-center">
+            <p class="mb-0 fs-14" style="color: #6B7280;"><em>Note: The stage timelines above are indicative. Exact dates will be confirmed with the institute and the KGP FORGE team and announced on this page.</em></p>
           </div>
-          <div class="col-md-5 last-paragraph-no-margin">
-            <p>The last date for early bird registrations. Participants who register by this deadline benefit from early exposure and additional opportunities.</p>
-          </div>
         </div>
-
-        <!--Timeline element-->
-        <div
-        class="row align-items-center pt-40px g-0 pb-40px border-top border-bottom border-color-transparent-white-light position-relative">
-        <div class="col-md-1 text-start text-md-center sm-mb-20px">
-          <i class="fa-regular fa-calendar-days" style="margin-right: 10px; margin-left: 4px; transform: scale(1.2); color: #5A8503"></i>
-          <span class="fs-18 alt-font fw-600" style="color:#1E2033">30/9/25</span>
-        </div>
-        <div class="col-md-5 offset-md-1 d-flex align-items-center sm-mb-20px">
-          <span class=" fw-500 fs-30" style="color: #1E2033;">Early Bird Result Declaration</span>
-        </div>
-        <div class="col-md-5 last-paragraph-no-margin">
-          <p>Announcement of the semi-finalists from the early bird registrations. These selected teams will move forward in the competition, refining their ideas for the next rounds.</p>
-        </div>
-      </div>
-
-      <!--Timeline element-->
-      <div
-      class="row align-items-center pt-40px g-0 pb-40px border-top border-bottom border-color-transparent-white-light position-relative">
-      <div class="col-md-1 text-start text-md-center sm-mb-20px">
-        <i class="fa-regular fa-calendar-days" style="margin-right: 10px; margin-left: 4px; transform: scale(1.2); color: #5A8503"></i>
-        <span class="fs-18 alt-font fw-600" style="color:#1E2033">19/10/25</span>
-      </div>
-      <div class="col-md-5 offset-md-1 d-flex align-items-center sm-mb-20px">
-        <span class=" fw-500 fs-30" style="color: #1E2033;">Regular Deadline</span>
-      </div>
-      <div class="col-md-5 last-paragraph-no-margin">
-        <p>Mentoring sessions for early bird semi-finalists commence, providing valuable guidance from experienced mentors. This stage helps participants enhance their business models and pitch presentations.</p>
-      </div>
-    </div>
-
-    <!--Timeline element-->
-    <div
-    class="row align-items-center pt-40px g-0 pb-40px border-top border-bottom border-color-transparent-white-light position-relative">
-    <div class="col-md-1 text-start text-md-center sm-mb-20px">
-      <i class="fa-regular fa-calendar-days" style="margin-right: 10px; margin-left: 4px; transform: scale(1.2); color: #5A8503"></i>
-      <span class="fs-18 alt-font fw-600" style="color:#1E2033">05/11/25</span>
-    </div>
-    <div class="col-md-5 offset-md-1 d-flex align-items-center sm-mb-20px">
-      <span class=" fw-500 fs-30" style="color: #1E2033;">Regular Result Declaration</span>
-    </div>
-    <div class="col-md-5 last-paragraph-no-margin">
-      <p>The final deadline for regular registrations. This marks the last chance for teams to enter the competition and strive for a spot in the semi-finals.</p>
-    </div>
-  </div>
-
-<!--Timeline element-->
-<div
-class="row align-items-center pt-40px g-0 pb-40px border-top border-bottom border-color-transparent-white-light position-relative">
-<div class="col-md-1 text-start text-md-center sm-mb-20px">
-  <i class="fa-regular fa-calendar-days" style="margin-right: 10px; margin-left: 4px; transform: scale(1.2); color: #5A8503"></i>
-  <span class="fs-18 alt-font fw-600" style="color:#1E2033">20/12/25</span>
-</div>
-<div class="col-md-5 offset-md-1 d-flex align-items-center sm-mb-20px">
-  <span class=" fw-500 fs-30" style="color: #1E2033;">Final submission</span>
-</div>
-<div class="col-md-5 last-paragraph-no-margin">
-  <p>The deadline for final submissions. All teams must submit their refined business models and presentations for evaluation to determine the finalists.</p>
-</div>
-</div>
-
-
-
-<!--Timeline element-->
-<div
-class="row align-items-center pt-40px g-0 pb-40px border-top border-bottom border-color-transparent-white-light position-relative">
-<div class="col-md-1 text-start text-md-center sm-mb-20px">
-  <i class="fa-regular fa-calendar-days" style="margin-right: 10px; margin-left: 4px; transform: scale(1.2); color: #5A8503"></i>
-  <span class="fs-18 alt-font fw-600" style="color:#1E2033">10/01/26</span>
-</div>
-<div class="col-md-5 offset-md-1 d-flex align-items-center sm-mb-20px">
-  <span class=" fw-500 fs-30" style="color: #1E2033;">Finalists announcement</span>
-</div>
-<div class="col-md-5 last-paragraph-no-margin">
-  <p>The finalists are announced, giving the selected teams the opportunity to pitch their business models in the grand finale and compete for top prizes.</p>
-</div>
-</div>
-
-<!--Timeline element-->
-<div
-class="row align-items-center pt-40px g-0 pb-40px border-top border-bottom border-color-transparent-white-light position-relative">
-<div class="col-md-1 text-start text-md-center sm-mb-20px">
-  <i class="fa-regular fa-calendar-days" style="margin-right: 10px; margin-left: 4px; transform: scale(1.2); color: #5A8503"></i>
-  <span class="fs-18 alt-font fw-600" style="color:#1E2033">7/02/25</span>
-</div>
-<div class="col-md-5 offset-md-1 d-flex align-items-center sm-mb-20px">
-  <span class=" fw-500 fs-30" style="color: #1E2033;">Grand Finale</span>
-</div>
-<div class="col-md-5 last-paragraph-no-margin">
-  <p>The grand finals will be held in Kolkata. Finalists will present their business models to a panel of judges.</p>
-</div>
-</div>
-        </div>
-      </div>
             
           
         <div class="position-absolute top-5px ls-minus-6px left-0px w-100 text-center" data-bottom-top="transform: translate3d(380px, 0px, 0px);" data-top-bottom="transform: translate3d(-380px, 0px, 0px);">
@@ -621,28 +684,42 @@ class="row align-items-center pt-40px g-0 pb-40px border-top border-bottom borde
               <!-- start tab content -->
               <div class="tab-pane fade in" id="tab_sec3">
                 <div class="row justify-content-center align-items-center bg-dark-slate-blue border-radius-6px p-8 md-p-6 sm-p-10 position-relative overflow-hidden" style="background-color: white; margin-top: 50px;">
+                  <div class="info-eligibility mb-5">
+                    <h3 class="fw-600 ls-minus-1px z-index-1 position-relative" style="color: #1E2033; text-align: center; margin-bottom: 20px;">Who Can Participate?</h3>
+                    <ul>
+                      <li>Undergraduate and postgraduate students, aspiring entrepreneurs and early-stage startups from across India.</li>
+                      <li>Student-led teams, research-driven and technology-based ventures, social enterprises, and founders looking to develop, validate and scale their products.</li>
+                      <li>Individuals, or teams of up to 6 members.</li>
+                    </ul>
+                  </div>
                   <div class="info-rules">
-                    <h3 class="fw-600 ls-minus-1px z-index-1 position-relative" style="color: #1E2033; text-align: center;">Rules</h3>
+                    <h3 class="fw-600 ls-minus-1px z-index-1 position-relative" style="color: #1E2033; text-align: center; margin-bottom: 20px;">Important Rules</h3>
                     <ol>
-                      <li>A team may consist of a minimum of 1 or a maximum of 5 members.</li>
-                      <li>Ventures must not involve a buyout, an expansion of an existing company, a real estate syndication, a tax shelter, a franchise, a licensing agreement for distribution in a different geographical area, or a spin-out from an existing corporation.</li>
-                      <li>There is no restriction on any individual's participation. Anyone, from students to working professionals across the world with an idea, a product or service, or even an operating startup, can participate.</li>
+                      <li>A team must have at least 1 and at most 6 members.</li>
+                      <li>Anyone from across India can participate: students, working professionals, aspiring founders or operating early-stage startups with an idea, product or service.</li>
+                      <li>The stage timelines above are indicative. Exact dates will be confirmed with the institute and the KGP FORGE team and announced on this page.</li>
                     </ol>
                   </div>
                   <div class="info-terms" style="margin-top: 50px;">
-                    <h3 class="fw-600 ls-minus-1px z-index-1 position-relative" style="color: #1E2033; text-align: center; margin-bottom: 25px;">Terms and conditions</h3>
+                    <h3 class="fw-600 ls-minus-1px z-index-1 position-relative" style="color: #1E2033; text-align: center; margin-bottom: 25px;">Terms &amp; Conditions</h3>
                     <div>
-                      <p class="z-index-1 position-relative" style="color: #1E2033;">By registering for this competition, it shall be deemed that each individual of the participating team has agreed to be bound by the following terms and conditions:</p>
+                      <p class="z-index-1 position-relative" style="color: #1E2033;">By registering for Empresario 2027, it shall be deemed that each individual of the participating team has agreed to be bound by the following terms and conditions:</p>
                       <ol>
-                        <li>By registering to participate in Empresario, each participating team agrees to allow Entrepreneurship Cell, IIT Kharagpur to use their names, images and information regarding the team's business, and prize information for publicity and marketing efforts throughout the world. Each participating team must agree to accept that their registration form and other entries will not be returned to them, and accept that their personal data will be available for information and statistical purposes.</li>
+                        <li>By registering for Empresario 2027, each team allows Entrepreneurship Cell, IIT Kharagpur, to use team members' names, images and information about the team's business and results for publicity and marketing, following the relevant institutional guidelines. Registration forms and other entries will not be returned. Personal data may be used for information and statistical purposes, and confidential participant information will be handled under the institute's guidelines and approval procedures.</li>
                         <br/>
-                        <li>The participating team represents that Intellectual Property in the Business Plan does not infringe upon the intellectual property or any other legal or moral right of any person or entity.</li>
+                        <li>Each team confirms that the intellectual property in its submission does not infringe the intellectual property or any other legal or moral rights of any person or entity.</li>
                         <br/>
-                        <li>Entrepreneurship Cell, IIT Kharagpur reserves the right to disqualify or prohibit from participating in Empresario any team that makes a submission that, in the sole discretion of Entrepreneurship Cell, IIT Kharagpur does not confirm with the Eligibility Criteria or does not comply with these Terms & Conditions and/ or the Competition Rules.</li>
+                        <li>Entrepreneurship Cell, IIT Kharagpur, may disqualify or bar any team whose submission, in its sole judgement, does not meet the eligibility criteria or breaks these Terms &amp; Conditions or the Competition Rules.</li>
                         <br/>
-                        <li>By entering the Competition, each team and its individual members agree to accept as final any decisions of The Entrepreneurship Cell, IIT Kharagpur including determination of the winners of Empresario.</li>
+                        <li>By entering, each participant accepts as final all decisions made by Entrepreneurship Cell, IIT Kharagpur, including shortlisting, finalist selection and the choice of award-winning startups.</li>
                         <br/>
-                        <li>Entrepreneurship Cell, IIT Kharagpur shall have the discretion to initiate appropriate action against participating teams including individuals of such participating teams in case of any losses or damages arising from violation of the Eligibility Criteria, Competition Rules and the Terms & Conditions.</li>
+                        <li>Entrepreneurship Cell, IIT Kharagpur, may take appropriate action against teams, or individual members, for any losses or damages caused by breaking the eligibility criteria, competition rules or terms and conditions.</li>
+                        <br/>
+                        <li>Travel support for the top 15 teams will follow arrangements set with the concerned authorities.</li>
+                        <br/>
+                        <li>Access to infrastructure and institutional facilities during incubation depends on applicable policies. Extending incubation beyond the first year depends on a performance-based review.</li>
+                        <br/>
+                        <li>Any investment, grant or funding depends on the funding organisation's own evaluation and approval.</li>
                       </ol>
                     </div>
                   </div>
@@ -686,7 +763,7 @@ class="row align-items-center pt-40px g-0 pb-40px border-top border-bottom borde
                             >
                               <div class="accordion-body last-paragraph-no-margin">
                                 <p>
-                                  Empresario is a premier business model competition that provides a platform for aspiring entrepreneurs to showcase their innovative ideas. It is designed to help participants refine their business concepts, receive mentorship from industry experts, and compete for top prizes.
+                                  Empresario 2027 is the flagship national-level startup pitching competition of the Entrepreneurship Cell, IIT Kharagpur, held in integration with KGP FORGE Demo Day 2027. It is designed to help early-stage ideas grow into execution-ready startups through structured mentorship, practical guidance, industry exposure, and investor engagement.
                                 </p>
                               </div>
                             </div>
@@ -717,7 +794,7 @@ class="row align-items-center pt-40px g-0 pb-40px border-top border-bottom borde
                               data-bs-parent="#accordion-style-01"
                             >
                               <div class="accordion-body last-paragraph-no-margin">
-                                <p>Anyone with an innovative idea, product, service, or even an operating startup can participate. The competition is open to students, working professionals, and entrepreneurs from across the globe.
+                                <p>Undergraduate and postgraduate students, working professionals, aspiring entrepreneurs, student-led teams, research-driven ventures, social enterprises, and early-stage startups from across India can participate.
                                 </p>
                               </div>
                             </div>
@@ -780,7 +857,7 @@ class="row align-items-center pt-40px g-0 pb-40px border-top border-bottom borde
                               data-bs-parent="#accordion-style-01"
                             >
                               <div class="accordion-body last-paragraph-no-margin">
-                                <p>You can register for Empresario through our official website. Simply fill out the registration form with the required details, and you'll be entered into the competition.
+                                <p>You can register for Empresario 2027 on Unstop and submit your startup details, proposed solution, product information, and execution plan for the initial screening round.
                                 </p>
                               </div>
                             </div>
@@ -812,7 +889,7 @@ class="row align-items-center pt-40px g-0 pb-40px border-top border-bottom borde
                               data-bs-parent="#accordion-style-01"
                             >
                               <div class="accordion-body last-paragraph-no-margin">
-                                <p>Yes, you can participate as part of a team. A team can consist of a minimum of 1 and a maximum of 5 members.
+                                <p>Yes, you can participate individually or as part of a team. A team must have a minimum of 1 and a maximum of 6 members.
                                 </p>
                               </div>
                             </div>
@@ -908,7 +985,7 @@ class="row align-items-center pt-40px g-0 pb-40px border-top border-bottom borde
                               data-bs-parent="#accordion-style-01"
                             >
                               <div class="accordion-body last-paragraph-no-margin">
-                                <p>Submissions will be evaluated based on criteria such as innovation, feasibility, market potential, and overall impact. The evaluation process includes preliminary rounds, followed by mentoring and final presentations for those who advance to the later stages.
+                                <p>Submissions are evaluated on relevance of the problem and strength of the solution, product development and technical implementation, customer discovery and market validation, actual progress and execution ability, founding team strength, revenue potential and financial planning, scalability and sustainability, and pitching readiness for investors.
                                 </p>
                               </div>
                             </div>
@@ -974,7 +1051,7 @@ class="row align-items-center pt-40px g-0 pb-40px border-top border-bottom borde
                               data-bs-parent="#accordion-style-01"
                             >
                               <div class="accordion-body last-paragraph-no-margin">
-                                <p>The grand finale will take place in Kolkata on 1th February 2023 (tentative). Finalists will present their business models to a panel of judges and an audience.
+                                <p>The Grand Finale will take place at IIT Kharagpur Research Park, Kolkata in March 2027 (tentatively 13 March 2027) as part of KGP FORGE Demo Day 2027. Finalists will pitch live and demo their products to a panel of venture capitalists, angel investors, and industry leaders.
                                 </p>
                               </div>
                             </div>
@@ -1254,7 +1331,8 @@ class="row align-items-center pt-40px g-0 pb-40px border-top border-bottom borde
       const progressLine = document.getElementById('timelineProgress');
       const balls = [];
       const items = [];
-      for(let i=1; i<=6; i++) {
+      const itemCount = 4;
+      for(let i=1; i<=itemCount; i++) {
         balls.push(document.getElementById('ball-' + i));
         items.push(document.getElementById('item-' + i));
       }
@@ -1264,11 +1342,11 @@ class="row align-items-center pt-40px g-0 pb-40px border-top border-bottom borde
         
         function measurePositions() {
           minYs = [];
-          items.forEach((item, i) => {
+          items.forEach((item) => {
             minYs.push(item.offsetTop + (item.offsetHeight / 2));
           });
           track.style.top = minYs[0] + 'px';
-          track.style.bottom = (timelineContainer.offsetHeight - minYs[5]) + 'px';
+          track.style.bottom = (timelineContainer.offsetHeight - minYs[itemCount - 1]) + 'px';
           
           balls.forEach((b, i) => {
              b.style.top = minYs[i] + 'px';
@@ -1276,6 +1354,9 @@ class="row align-items-center pt-40px g-0 pb-40px border-top border-bottom borde
         }
         
         window.addEventListener('resize', measurePositions);
+        document.querySelectorAll('a[data-bs-toggle="tab"]').forEach((tabEl) => {
+          tabEl.addEventListener('shown.bs.tab', measurePositions);
+        });
         // Delay measurement to ensure DOM layout complete
         setTimeout(measurePositions, 200);
         
@@ -1288,25 +1369,25 @@ class="row align-items-center pt-40px g-0 pb-40px border-top border-bottom borde
           
           // clamp
           if (scrollDist < minYs[0]) scrollDist = minYs[0];
-          if (scrollDist > minYs[5]) scrollDist = minYs[5];
+          if (scrollDist > minYs[itemCount - 1]) scrollDist = minYs[itemCount - 1];
           
           progressLine.style.top = minYs[0] + 'px';
           progressLine.style.height = (scrollDist - minYs[0]) + 'px';
           
-          for(let i=0; i<6; i++) {
+          for(let i=0; i<itemCount; i++) {
              let ball = balls[i];
              
              if (scrollDist < minYs[i]) {
                 ball.style.top = minYs[i] + 'px';
                 ball.style.zIndex = '20';
-             } else if (i < 5 && scrollDist > minYs[i] && scrollDist < minYs[i+1]) {
+             } else if (i < itemCount - 1 && scrollDist > minYs[i] && scrollDist < minYs[i+1]) {
                 ball.style.top = scrollDist + 'px';
                 ball.style.zIndex = '30';
-             } else if (i===5 && scrollDist >= minYs[i]) {
+             } else if (i===itemCount - 1 && scrollDist >= minYs[i]) {
                 ball.style.top = minYs[i] + 'px';
                 ball.style.zIndex = '30';
              } else {
-                if (i < 5 && scrollDist >= minYs[i+1]) {
+                if (i < itemCount - 1 && scrollDist >= minYs[i+1]) {
                    ball.style.top = minYs[i+1] + 'px';
                    ball.style.zIndex = '10';
                 }
