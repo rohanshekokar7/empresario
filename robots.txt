@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://empresario.ecell-iitkgp.in/sitemap.xml
+Sitemap: https://empresario.ecell-iitkgp.co.in/sitemap.xml
