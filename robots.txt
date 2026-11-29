@@ -1,3 +1,18 @@
 User-agent: *
 Allow: /
-Sitemap: https://empresario.ecell-iitkgp.co.in/sitemap.xml
+
+# Exclude private, admin, auth, API, template, and legacy routes
+Disallow: /admin/
+Disallow: /auth/
+Disallow: /api/
+Disallow: /private/
+Disallow: /Pages%20elements/
+Disallow: /cdn-cgi/
+Disallow: /coming-soon.html
+Disallow: /game.html
+Disallow: /old_git.html
+Disallow: /old_registration_temp.html
+Disallow: /temp_logos.html
+Disallow: /app_script.js
+
+Sitemap: https://www.empresario.ecell-iitkgp.co.in/sitemap.xml
