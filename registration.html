@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Empresario Registration Form</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      padding: 0;
+      margin: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fff;
+      color: #111;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    .split-container {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* LEFT SIDE - DARK SPLASH */
+    .split-left {
+      width: 50%;
+      padding: 4rem 5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #fff;
+      position: fixed;
+      height: 100vh;
+      top: 0;
+      left: 0;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .split-left::before {
+      content: "";
+      position: absolute;
+      top: -20px;
+      left: -20px;
+      right: -20px;
+      bottom: -20px;
+      background: url('images/event-images/team-group-image.jpg') center/cover;
+      filter: blur(10px);
+      z-index: -2;
+    }
+
+    .split-left::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(28, 82, 216, 0.4), rgba(10, 10, 15, 0.6));
+      z-index: -1;
+    }
+
+    .back-btn {
+      color: #999;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      transition: color 0.3s ease;
+      position: absolute;
+      top: 3rem;
+      left: 3rem;
+    }
+
+    .back-btn:hover {
+      color: #fff;
+    }
+
+    .left-tagline {
+      color: #4da3ff;
+      font-weight: 700;
+      letter-spacing: 2px;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .left-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 4.2rem;
+      font-weight: 700;
+      line-height: 1.1;
+      margin: 2rem 0;
+      letter-spacing: -1px;
+    }
+
+    .left-heading span {
+      color: #1a73e8;
+    }
+
+    .left-desc {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: #d1d5db;
+      margin-bottom: 2rem;
+      max-width: 480px;
+    }
+
+    /* RIGHT SIDE - FORM */
+    .split-right {
+      width: 50%;
+      margin-left: 50%;
+      padding: 4rem 5rem;
+      background-color: #fff;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 100%;
+      box-shadow: none;
+      border: none;
+      background: #fff;
+      padding: 0;
+    }
+
+    .right-tagline {
+      color: #1a73e8;
+      font-weight: 700;
+      letter-spacing: 2px;
+      font-size: 0.75rem;
+      margin-bottom: 2.5rem;
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: #111;
+      letter-spacing: -0.5px;
+      margin-top: 0;
+      border: none;
+      text-shadow: none;
+      padding-bottom: 0;
+    }
+
+    .stepper {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      position: relative;
+      border-bottom: 1px solid #f0f0f0;
+      margin-bottom: 2.5rem;
+      padding-bottom: 1rem;
+    }
+
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+      position: relative;
+    }
+
+    .step-circle {
+      display: none !important;
+    }
+
+    .step:not(:last-child)::after {
+      display: none !important;
+    }
+
+    .step-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #b0b0b8;
+      margin-top: 0;
+      padding: 10px 0;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: color 0.25s;
+    }
+
+    .step.active .step-title {
+      color: #1a73e8;
+    }
+
+    .form-step label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #888;
+      letter-spacing: 1.5px;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      margin-top: 2.5rem;
+    }
+
+    .required {
+      color: #888;
+      font-weight: 700;
+      animation: none;
+      margin-left: 2px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="url"],
+    select,
+    textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid #e1e1e1;
+      color: #111 !important;
+      font-size: 1.1rem;
+      padding: 5px 0 15px 0;
+      outline: none !important;
+      border-radius: 0;
+      transition: border 0.3s;
+      font-family: inherit;
+      margin-bottom: 0.5rem;
+      box-shadow: none;
+      text-shadow: none;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: transparent !important;
+      font-style: normal !important;
+      text-shadow: none;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-bottom: 2px solid #1a73e8;
+      box-shadow: none !important;
+      background: transparent;
+      border-color: #1a73e8 !important;
+    }
+
+    select {
+      cursor: pointer;
+      color: #111;
+    }
+
+    textarea {
+      resize: vertical;
+      margin-top: 5px;
+      font-family: inherit;
+    }
+
+    .email-row {
+      display: flex;
+      gap: 15px;
+      align-items: flex-end;
+      margin-bottom: 16px;
+    }
+
+    .email-row input {
+      flex: 1;
+      margin-bottom: 0;
+      background: transparent;
+      padding-bottom: 15px;
+    }
+
+    .email-row .otp-btn {
+      margin-top: 0 !important;
+      width: 140px;
+      padding: 0 !important;
+      height: 46px;
+      margin-bottom: 0;
+      flex-shrink: 0;
+    }
+
+    /* Button Geometry (Flat and Square) */
+    .next-btn,
+    .submit-btn,
+    .button,
+    .otp-btn {
+      background: #1a73e8 !important;
+      color: #fff !important;
+      border: none;
+      text-transform: uppercase;
+      font-size: 0.85rem !important;
+      padding: 14px 28px !important;
+      letter-spacing: 1px;
+      flex-shrink: 0;
+      margin-top: 2rem !important;
+      cursor: pointer;
+      display: inline-block;
+      transition: background-color 0.3s;
+      border-radius: 4px !important;
+      box-shadow: none !important;
+      outline: none;
+      outline-offset: 0;
+      transform: none;
+    }
+
+    .next-btn:hover,
+    .submit-btn:hover,
+    .otp-btn:hover,
+    .button:hover {
+      background: #1557b0 !important;
+      transform: none;
+      box-shadow: none;
+      border-color: transparent;
+    }
+
+    .next-btn:disabled,
+    .otp-btn:disabled,
+    .button:disabled {
+      background-color: #d0d0d0 !important;
+      color: #fff !important;
+      cursor: not-allowed !important;
+      opacity: 1 !important;
+      box-shadow: none;
+      border-color: transparent;
+      border: none;
+      transform: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .error-message {
+      font-size: 0.8rem;
+      color: #d93025;
+      margin-top: 8px;
+      display: none;
+    }
+
+    .tokens.success,
+    .success-message {
+      color: #0f9d58;
+      font-size: 1.05rem;
+      font-weight: 500;
+      margin-top: 20px;
+      background: transparent;
+      padding: 0;
+      border: none;
+      box-shadow: none;
+      animation: none;
+      display: none;
+    }
+
+    .particles,
+    .reg-banner,
+    .social-sidebar {
+      display: none !important;
+    }
+
+    @media (max-width: 992px) {
+      .split-container {
+        flex-direction: column;
+      }
+
+      .split-left,
+      .split-right {
+        width: 100%;
+        position: relative;
+        height: auto;
+        min-height: 50vh;
+        margin: 0;
+        padding: 3rem 2rem;
+      }
+
+      .left-heading {
+        font-size: 2.8rem;
+      }
+
+      .email-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .email-row .otp-btn {
+        margin-top: 1rem !important;
+        width: 100%;
+      }
+
+      .next-btn {
+        min-width: 100%;
+      }
+    }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;600;700&display=swap"
+    rel="stylesheet">\n
+</head>
+
+<body>
+  <div class="particles" id="particles"></div>
+  <div class="reg-banner">
+    <h1>Empresario Startup Registration 2026</h1>
+  </div>
+
+
+  <div class="split-container">
+    <!-- LEFT SIDE -->
+    <div class="split-left">
+      <a href="index.html" class="back-btn">&larr; BACK TO HOME</a>
+      <div class="left-tagline">/ EMPRESARIO STARTUP REGISTRATION</div>
+      <h1 class="left-heading">Register your<br><span style="color: #1a73e8;">perfect</span> startup<br>today.</h1>
+      <p class="left-desc">We craft the ultimate platform for founders to connect with investors, validate ideas, and
+        raise real capital — built to launch your journey.</p>
+    </div>
+    <!-- RIGHT SIDE -->
+    <div class="split-right position-relative">
+      <div class="right-tagline" style="margin-bottom: 1.5rem;">/ SEND INQUIRY</div>
+      <p
+        style="font-size: 1.25rem; font-weight: 500; color: #7f8c8d; line-height: 1.6; margin-bottom: 2rem; max-width: 90%;">
+        We're here to bring your concept to life, craft your investor story, or build your pitch deck from the ground
+        up.</p>
+
+      <a href="#" style="
+        position: absolute;
+        right: 0;
+        top: 8rem;
+        background: #25a4ff;
+        color: white;
+        font-size: 1.5rem;
+        padding: 12px 12px 12px 20px;
+        border-radius: 8px 0 0 8px;
+        box-shadow: -2px 2px 10px rgba(0,0,0,0.1);
+        text-decoration: none;
+      ">🚀</a>
+
+      <div class="container">
+        <div class="stepper" style="display: none !important;">
+          <div class="step active" id="step-1-indicator">
+            <div class="step-circle">1</div>
+            <div class="step-title">STEP 1</div>
+          </div>
+          <div class="step" id="step-2-indicator">
+            <div class="step-circle">2</div>
+            <div class="step-title">STEP 2</div>
+          </div>
+          <div class="step" id="step-3-indicator">
+            <div class="step-circle">3</div>
+            <div class="step-title">STEP 3</div>
+          </div>
+          <div class="step" id="step-4-indicator">
+            <div class="step-circle">4</div>
+            <div class="step-title">STEP 4</div>
+          </div>
+        </div>
+        <!-- Step 1: Email Verification -->
+        <form id="regForm" novalidate>
+          <div id="step-1" class="form-step">
+            <label>Email ID <span class="required">*</span></label>
+            <div class="email-row">
+              <input type="email" id="email" required placeholder="Enter your email" />
+              <button type="button" class="otp-btn" id="sendOtpBtn">
+                Send OTP
+              </button>
+            </div>
+            <div id="email-error" class="error-message">
+              Please enter a valid email address.
+            </div>
+            <div id="otp-section" class="hidden">
+              <label>Enter OTP <span class="required">*</span></label>
+              <input type="text" id="otp" maxlength="6" placeholder="Enter OTP" required />
+              <div id="otp-error" class="error-message">
+                Please enter the OTP sent to your email.
+              </div>
+
+            </div>
+            <button type="button" class="next-btn" id="nextBtn" disabled>
+              Verify OTP
+            </button>
+          </div>
+          <!-- Step 2: Personal Information -->
+          <div id="step-2" class="form-step" style="margin-top: 3rem;">
+            <div class="form-section">
+              <div class="section-title">Founder & Team Details</div>
+              <label>Full Name (Team Leader) <span class="required">*</span></label>
+              <input type="text" required />
+              <label>Email Address <span class="required">*</span></label>
+              <input type="email" required />
+              <label>Phone Number <span class="required">*</span></label>
+              <input type="tel" required />
+              <label>College/Organization <span class="required">*</span></label>
+              <input type="text" required />
+              <label>City <span class="required">*</span></label>
+              <input type="text" required />
+            </div>
+            <!-- next button removed for single page layout -->
+          </div>
+          <!-- Step 3: Startup Information -->
+          <div id="step-3" class="form-step">
+            <div class="form-section">
+              <div class="section-title">Startup Details</div>
+              <label>Startup Name <span class="required">*</span></label>
+              <input type="text" required />
+              <label>Website (if any)</label>
+              <input type="url" placeholder="https://www.example.com" />
+              <label>Industry/Domain <span class="required">*</span></label>
+              <select required>
+                <option value="" disabled selected>Select One</option>
+                <option>E-Commerce</option>
+                <option>Enterprisetech</option>
+                <option>Fintech</option>
+                <option>Deeptech</option>
+                <option>Cleantech</option>
+                <option>Healthtech</option>
+                <option>Agritech</option>
+                <option>AI and ML</option>
+                <option>Climate and Sustainability</option>
+                <option>Spacetech</option>
+                <option>Logistics</option>
+                <option>Edtech</option>
+                <option>Media and Entertainment</option>
+                <option>Consumer Services</option>
+                <option>Web3 and Blockchain</option>
+                <option>Others</option>
+              </select>
+              <label>Does your startup aim to solve a social or community
+                problem? <span class="required">*</span></label>
+              <select required>
+                <option value="" disabled selected>Select One</option>
+                <option>Yes</option>
+                <option>No</option>
+              </select>
+              <label>Is your team founded by IIT Kharagpur students, alumni, or
+                faculty? <span class="required">*</span></label>
+              <select required>
+                <option value="" disabled selected>Select One</option>
+                <option>Yes</option>
+                <option>No</option>
+              </select>
+              <label>Is AI/ML a core part of your product or tech stack? <span class="required">*</span></label>
+              <select required>
+                <option value="" disabled selected>Select One</option>
+                <option>Yes</option>
+                <option>No</option>
+              </select>
+              <label>Where did you hear about Empresario? <span class="required">*</span></label>
+              <input type="text" required />
+            </div>
+            <!-- next button removed for single page layout -->
+          </div>
+          <!-- Step 4: Business Overview -->
+          <div id="step-4" class="form-step">
+            <div class="form-section">
+              <div class="section-title">Business Overview</div>
+              <label>What problem are you solving? <span class="required">*</span></label>
+              <textarea rows="3" required></textarea>
+              <label>What is your proposed solution? <span class="required">*</span></label>
+              <textarea rows="3" required></textarea>
+              <label>Target market and estimated size <span class="required">*</span></label>
+              <textarea rows="3" required></textarea>
+              <label>Traction so far (if any) <span class="required">*</span></label>
+              <textarea rows="3" required></textarea>
+              <label>Revenue model <span class="required">*</span></label>
+              <textarea rows="3" required></textarea>
+              <label>Anything else you'd like to share? (Optional)</label>
+              <textarea rows="3"></textarea>
+            </div>
+            <button id="submitBtn" class="button" type="submit">Submit</button>
+            <div id="success-message" class="success-message"
+              style="display: none; text-align: center; padding: 4rem 0;">
+              🎉 Congratulations! You are successfully registered for Empresario Startup Registration 2026! 🎉
+            </div>
+          </div>
+        </form>
+      </div>
+      <script>
+        const scriptURL =
+          "https://script.google.com/macros/s/AKfycbydeSUhxPmlH-OLsZW1yBUszPndmJ1UgNXEQhR0s-Q0uh5iRqseh-dTyIS8os5MkAkcbQ/exec";
+
+        function createParticles() {
+          const particlesContainer = document.getElementById("particles");
+          const particleCount = 50;
+
+          for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement("div");
+            particle.className = "particle";
+
+            const size = Math.random() * 4 + 2;
+            particle.style.width = size + "px";
+            particle.style.height = size + "px";
+            particle.style.left = Math.random() * 100 + "%";
+            particle.style.top = Math.random() * 100 + "%";
+            particle.style.animationDelay = Math.random() * 6 + "s";
+            particle.style.animationDuration = Math.random() * 3 + 3 + "s";
+            particlesContainer.appendChild(particle);
+          }
+        }
+
+        createParticles();
+
+        function nextStep(step) {
+          // Flattened form mode: no-op since all steps are visible
+        }
+
+        const formEl = document.getElementById("regForm");
+        formEl.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const submitBtn = document.getElementById("submitBtn");
+          const successMessage = document.getElementById("success-message");
+          submitBtn.disabled = true;
+          const originalBtnText = submitBtn.innerHTML;
+          submitBtn.innerHTML = "Submitting...";
+
+          if (!validateBeforeSubmit()) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalBtnText;
+            return;
+          }
+
+          const payload = collectAllFields();
+          payload.submittedAt = new Date().toISOString();
+
+          try {
+            const res = await fetch(scriptURL, {
+              method: "POST",
+              mode: "cors",
+              headers: {
+                "Content-Type": "application/x-www-form-urlencoded",
+              },
+              body: new URLSearchParams({ action: "register", ...payload }),
+            });
+
+            if (!res.ok) {
+              throw new Error(`HTTP error! status: ${res.status}`);
+            }
+
+            const text = await res.text();
+            console.log("Register response:", text);
+            if (text.trim().toLowerCase() === "ok") {
+              const formEl = document.getElementById("regForm");
+              formEl.innerHTML = "";
+              formEl.appendChild(successMessage);
+              successMessage.style.display = "block";
+              successMessage.scrollIntoView({ behavior: "smooth" });
+            } else {
+              alert("Submission failed: " + text);
+              submitBtn.disabled = false;
+              submitBtn.innerHTML = originalBtnText;
+            }
+          } catch (err) {
+            console.error("Backend submission error:", err);
+            // Fallback via no-cors to avoid CORS edge failures (server must accept)
+            try {
+              const fallbackRes = await fetch(scriptURL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: {
+                  "Content-Type": "application/x-www-form-urlencoded",
+                },
+                body: new URLSearchParams({ action: "register", ...payload }),
+              });
+              // With no-cors we can't read body; assume success if no exception
+              const formEl = document.getElementById("regForm");
+              formEl.innerHTML = "";
+              formEl.appendChild(successMessage);
+              successMessage.style.display = "block";
+              successMessage.scrollIntoView({ behavior: "smooth" });
+            } catch (fallbackErr) {
+              alert("Network / server error: " + fallbackErr.message + ". Please try again.");
+              submitBtn.disabled = false;
+              submitBtn.innerHTML = originalBtnText;
+            }
+          }
+        });
+
+        document.addEventListener("mousemove", function (e) {
+          const particles = document.querySelectorAll(".particle");
+          const mouseX = e.clientX / window.innerWidth;
+          const mouseY = e.clientY / window.innerHeight;
+
+          particles.forEach((particle, index) => {
+            const speed = ((index % 3) + 1) * 0.5;
+            const x = (mouseX - 0.5) * speed;
+            const y = (mouseY - 0.5) * speed;
+
+            particle.style.transform += ` translate(${x}px, ${y}px)`;
+          });
+        });
+
+        const emailInput = document.getElementById("email");
+        const sendOtpBtn = document.getElementById("sendOtpBtn");
+        const otpSection = document.getElementById("otp-section");
+        const nextBtn = document.getElementById("nextBtn");
+        const otpInput = document.getElementById("otp");
+        const emailError = document.getElementById("email-error");
+        const otpError = document.getElementById("otp-error");
+
+        let otpSent = false;
+        let otpVerified = false;
+        let mockOtp = "";
+
+        function validateEmail(email) {
+          return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
+        }
+
+        sendOtpBtn.onclick = async function () {
+          const email = emailInput.value.trim();
+          if (!validateEmail(email)) {
+            emailError.style.display = "block";
+            return;
+          } else {
+            emailError.style.display = "none";
+          }
+
+          try {
+            const res = await fetch(scriptURL, {
+              method: "POST",
+              mode: "cors",
+              headers: {
+                "Content-Type": "application/x-www-form-urlencoded",
+              },
+              body: new URLSearchParams({
+                action: "sendOtp",
+                email,
+              }),
+            });
+
+            if (!res.ok) {
+              throw new Error(`HTTP error! status: ${res.status}`);
+            }
+
+            const text = await res.text();
+            console.log("OTP Response:", text);
+            if (text === "OTP sent") {
+              otpSection.classList.remove("hidden");
+              otpSent = true;
+              alert("Here is your OTP for Early Birds access to Empresario (valid for 5 minutes).");
+            } else {
+              alert("Server response: " + text);
+            }
+          } catch (e) {
+            console.error("OTP Error:", e);
+            alert("Error sending OTP: " + e.message + ". Please try again.");
+          }
+          validateStep1();
+        };
+
+        function validateStep1() {
+          let valid = true;
+          if (!validateEmail(emailInput.value.trim()) || !otpSent) valid = false;
+          if (otpSection && !otpSection.classList.contains("hidden")) {
+            if (!/^[0-9]{6}$/.test(otpInput.value.trim())) {
+              otpError.style.display = "block";
+              valid = false;
+            } else {
+              otpError.style.display = "none";
+            }
+
+          }
+          nextBtn.disabled = !valid;
+        }
+
+        emailInput.addEventListener("input", validateStep1);
+        otpInput.addEventListener("input", validateStep1);
+
+        nextBtn.onclick = async function () {
+          if (nextBtn.disabled) return;
+
+          const email = emailInput.value.trim();
+          const otp = otpInput.value.trim();
+
+          nextBtn.disabled = true;
+          nextBtn.innerHTML = "Verifying...";
+
+          try {
+            const res = await fetch(scriptURL, {
+              method: "POST",
+              mode: "cors",
+              headers: {
+                "Content-Type": "application/x-www-form-urlencoded",
+              },
+              body: new URLSearchParams({
+                action: "verifyOtp",
+                email,
+                otp,
+              }),
+            });
+
+            if (!res.ok) {
+              throw new Error(`HTTP error! status: ${res.status}`);
+            }
+
+            const text = await res.text();
+            if (text === "OTP valid") {
+              otpVerified = true;
+              // Advance to step 2 (removed early presave to keep verification token for final submit)
+              try {
+                const payload = collectAllFields();
+                const PROGRESS_KEY = "empresarioRegProgress";
+                localStorage.setItem(PROGRESS_KEY, JSON.stringify({ step: 2, data: payload }));
+              } catch (_) { }
+              setTimeout(() => {
+                nextBtn.innerHTML = "Verified ✓";
+                nextBtn.style.backgroundColor = "#34a853";
+                nextBtn.disabled = true;
+                nextBtn.style.boxShadow = "none";
+                nextBtn.style.color = "#fff";
+                nextBtn.style.transform = "none";
+              }, 300);
+            } else {
+              otpError.style.display = "block";
+              alert(text);
+              nextBtn.innerHTML = "Verify OTP";
+              nextBtn.disabled = false;
+            }
+          } catch (e) {
+            alert("Error verifying OTP: " + e.message + ". Please try again.");
+            nextBtn.innerHTML = "Verify OTP";
+            nextBtn.disabled = false;
+          }
+        };
+
+        // Progress persistence helpers
+        const PROGRESS_KEY = "empresarioRegProgress";
+        function getCurrentStepNumber() {
+          for (let i = 1; i <= 4; i++) {
+            const el = document.getElementById("step-" + i);
+            if (el && el.style.display !== "none") return i;
+          }
+          return 1;
+        }
+
+        function saveProgress() {
+          try {
+            const data = collectAllFields();
+            const step = getCurrentStepNumber();
+            localStorage.setItem(PROGRESS_KEY, JSON.stringify({ step, data }));
+          } catch (e) {
+            console.warn("Save progress failed:", e);
+          }
+        }
+
+        function loadProgress() {
+          try {
+            const raw = localStorage.getItem(PROGRESS_KEY);
+            if (!raw) return;
+            const saved = JSON.parse(raw);
+            const data = saved?.data || {};
+            // Step 1
+            if (typeof data.email === "string") {
+              const emailEl = document.getElementById("email");
+              if (emailEl) emailEl.value = data.email;
+            }
+            // Step 2 inputs (order-based like collectAllFields)
+            const step2Inputs = document.querySelectorAll("#step-2 input");
+            if (step2Inputs[0]) step2Inputs[0].value = data.fullName || "";
+            if (step2Inputs[1]) step2Inputs[1].value = data.personalEmail || "";
+            if (step2Inputs[2]) step2Inputs[2].value = data.phone || "";
+            if (step2Inputs[3]) step2Inputs[3].value = data.organization || "";
+            if (step2Inputs[4]) step2Inputs[4].value = data.city || "";
+            // Step 3
+            const step3TextInputs = document.querySelectorAll("#step-3 input");
+            const step3Selects = document.querySelectorAll("#step-3 select");
+            if (step3TextInputs[0]) step3TextInputs[0].value = data.startupName || "";
+            if (step3TextInputs[1]) step3TextInputs[1].value = data.website || "";
+            if (step3Selects[0]) step3Selects[0].value = data.industry || "";
+            if (step3Selects[1]) step3Selects[1].value = data.socialImpact || "";
+            if (step3Selects[2]) step3Selects[2].value = data.iitkgpAffiliation || "";
+            if (step3Selects[3]) step3Selects[3].value = data.aiMlCore || "";
+            // TIS
+            const tisInput = document.querySelector('#step-3 input[type="text"]:last-of-type');
+            if (tisInput) tisInput.value = data.tis || "";
+            // Step 4 textareas
+            const step4Areas = document.querySelectorAll("#step-4 textarea");
+            if (step4Areas[0]) step4Areas[0].value = data.problem || "";
+            if (step4Areas[1]) step4Areas[1].value = data.solution || "";
+            if (step4Areas[2]) step4Areas[2].value = data.market || "";
+            if (step4Areas[3]) step4Areas[3].value = data.traction || "";
+            if (step4Areas[4]) step4Areas[4].value = data.revenue || "";
+            if (step4Areas[5]) step4Areas[5].value = data.extra || "";
+            // Advance to saved step if > 1
+            const savedStep = parseInt(saved?.step, 10);
+            if (!isNaN(savedStep) && savedStep >= 2 && savedStep <= 4) {
+              nextStep(savedStep);
+              if (savedStep >= 2) otpVerified = true;
+            }
+          } catch (e) {
+            console.warn("Load progress failed:", e);
+          }
+        }
+
+        // Auto-save on input changes
+        document
+          .querySelectorAll('#regForm input, #regForm select, #regForm textarea')
+          .forEach((el) => {
+            el.addEventListener('input', saveProgress);
+            el.addEventListener('change', saveProgress);
+          });
+
+        // Step-wise validation helpers
+        function getRequiredFieldsInStep(stepNum) {
+          return Array.from(
+            document.querySelectorAll(
+              `#step-${stepNum} input[required], #step-${stepNum} select[required], #step-${stepNum} textarea[required]`
+            )
+          );
+        }
+
+        function allRequiredFilledInStep(stepNum) {
+          const fields = getRequiredFieldsInStep(stepNum);
+          return fields.every((el) => el.checkValidity());
+        }
+
+        function goToFirstInvalidInStep(stepNum) {
+          const fields = getRequiredFieldsInStep(stepNum);
+          const firstInvalid = fields.find((el) => !el.checkValidity());
+          if (firstInvalid) {
+            nextStep(stepNum);
+            setTimeout(() => {
+              if (typeof firstInvalid.reportValidity === 'function') {
+                firstInvalid.reportValidity();
+              } else {
+                firstInvalid.focus();
+              }
+              firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 300);
+          }
+        }
+
+        function updateStep2NextState() {
+          const btn = document.querySelector('#step-2 .next-btn');
+          if (btn) btn.disabled = !allRequiredFilledInStep(2);
+        }
+        function updateStep3NextState() {
+          const btn = document.querySelector('#step-3 .next-btn');
+          if (btn) btn.disabled = !allRequiredFilledInStep(3);
+        }
+
+        // Attach dynamic enable/disable for Next buttons on Steps 2 and 3
+        getRequiredFieldsInStep(2).forEach((el) => {
+          el.addEventListener('input', updateStep2NextState);
+          el.addEventListener('change', updateStep2NextState);
+        });
+        getRequiredFieldsInStep(3).forEach((el) => {
+          el.addEventListener('input', updateStep3NextState);
+          el.addEventListener('change', updateStep3NextState);
+        });
+
+        // Be lenient with website input by auto-prefixing protocol
+        const websiteInput = document.querySelector('#step-3 input[type="url"]');
+        if (websiteInput) {
+          websiteInput.addEventListener('blur', () => {
+            const val = websiteInput.value.trim();
+            if (val && !/^https?:\/\//i.test(val)) {
+              websiteInput.value = 'https://' + val;
+            }
+            updateStep3NextState();
+          });
+        }
+
+        // Initialize button states
+        updateStep2NextState();
+        updateStep3NextState();
+
+        function handleStep2Next() {
+          const stepNum = 2;
+          const nextButton = document.querySelector('#step-2 .next-btn');
+          if (nextButton) nextButton.disabled = true;
+          if (!allRequiredFilledInStep(stepNum)) {
+            goToFirstInvalidInStep(stepNum);
+            if (nextButton) nextButton.disabled = false;
+            return;
+          }
+          saveProgress();
+          nextStep(3);
+          if (nextButton) nextButton.disabled = false;
+        }
+
+        function handleStep3Next() {
+          const stepNum = 3;
+          const nextButton = document.querySelector('#step-3 .next-btn');
+          if (nextButton) nextButton.disabled = true;
+          if (!allRequiredFilledInStep(stepNum)) {
+            goToFirstInvalidInStep(stepNum);
+            if (nextButton) nextButton.disabled = false;
+            return;
+          }
+          saveProgress();
+          nextStep(4);
+          if (nextButton) nextButton.disabled = false;
+        }
+
+        function validateBeforeSubmit() {
+          // Ensure OTP verified
+          if (!otpVerified) {
+            alert('Please verify your email via OTP before submitting.');
+            nextStep(1);
+            return false;
+          }
+          // Validate each step's required fields
+          if (!allRequiredFilledInStep(2)) {
+            goToFirstInvalidInStep(2);
+            return false;
+          }
+          if (!allRequiredFilledInStep(3)) {
+            goToFirstInvalidInStep(3);
+            return false;
+          }
+          if (!allRequiredFilledInStep(4)) {
+            goToFirstInvalidInStep(4);
+            return false;
+          }
+          return true;
+        }
+
+        function collectAllFields() {
+          const email = document.getElementById("email").value.trim();
+
+          // Step 2 (in order)
+          const step2Inputs = document.querySelectorAll("#step-2 input");
+          const fullName = step2Inputs[0]?.value?.trim() || "";
+          const personalEmail = step2Inputs[1]?.value?.trim() || "";
+          const phone = step2Inputs[2]?.value?.trim() || "";
+          const organization = step2Inputs[3]?.value?.trim() || "";
+          const city = step2Inputs[4]?.value?.trim() || "";
+
+          // Step 3 (inputs + selects in order)
+          const step3TextInputs = document.querySelectorAll("#step-3 input");
+          const step3Selects = document.querySelectorAll("#step-3 select");
+          const startupName = step3TextInputs[0]?.value?.trim() || "";
+          const website = step3TextInputs[1]?.value?.trim() || "";
+          const industry = step3Selects[0]?.value || "";
+          const socialImpact = step3Selects[1]?.value || "";
+          const iitkgpAffiliation = step3Selects[2]?.value || "";
+          const aiMlCore = step3Selects[3]?.value || "";
+          const tis =
+            document
+              .querySelector('#step-3 input[type="text"]:last-of-type')
+              ?.value?.trim() ||
+            step3TextInputs[2]?.value?.trim() ||
+            "";
+
+          // Step 4 (textareas in order)
+          const step4Areas = document.querySelectorAll("#step-4 textarea");
+          const problem = step4Areas[0]?.value?.trim() || "";
+          const solution = step4Areas[1]?.value?.trim() || "";
+          const market = step4Areas[2]?.value?.trim() || "";
+          const traction = step4Areas[3]?.value?.trim() || "";
+          const revenue = step4Areas[4]?.value?.trim() || "";
+          const extra = step4Areas[5]?.value?.trim() || "";
+
+          return {
+            email,
+            fullName,
+            personalEmail,
+            phone,
+            organization,
+            city,
+            startupName,
+            website,
+            industry,
+            socialImpact,
+            iitkgpAffiliation,
+            aiMlCore,
+            tis,
+            problem,
+            solution,
+            market,
+            traction,
+            revenue,
+            extra,
+          };
+        }
+
+        // Attempt to restore progress on load
+        loadProgress();
+      </script>
+
+      <!-- Social Sidebar -->
+      <div class="social-sidebar">
+        <a href="https://www.instagram.com/iitkgp_ecell/" target="_blank" class="instagram" title="Instagram"><i
+            class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.linkedin.com/company/ecellkgp/" target="_blank" class="linkedin" title="LinkedIn"><i
+            class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://www.facebook.com/ecell.iitkgp/" target="_blank" class="facebook" title="Facebook"><i
+            class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://x.com/ecelliitkgp" target="_blank" class="twitter" title="X (Twitter)"><i
+            class="fa-brands fa-x-twitter"></i></a>
+      </div>
+
+
+    </div>
+  </div>
+</body>
+
+</html>
