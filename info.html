@@ -330,12 +330,80 @@
             font-size: 16px;
             line-height: 1.6;
         }
-        .structure-info-card {
+        .benefit-card {
+            background-color: #ffffff;
+            border: 1px solid #E5E7EB;
+            border-radius: 12px;
+            padding: 28px 24px;
+            height: 100%;
+            box-shadow: 0 8px 24px rgba(30, 32, 51, 0.04);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .benefit-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 32px rgba(30, 58, 138, 0.09);
+            border-color: rgba(30, 58, 138, 0.28);
+        }
+        .benefit-icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background-color: #EEF2FF;
+            color: #1E3A8A;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 18px;
+        }
+        .benefit-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1E2033;
+            margin-bottom: 10px;
+            line-height: 1.35;
+        }
+        .benefit-desc {
+            color: #4B5563;
+            font-size: 14.5px;
+            line-height: 1.65;
+            margin-bottom: 0;
+        }
+        .jury-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
             background-color: #F8F9FA;
             border: 1px solid #E5E7EB;
-            border-radius: 8px;
-            padding: 20px 22px;
+            border-left: 4px solid #5A8503;
+            border-radius: 10px;
+            padding: 18px 20px;
             height: 100%;
+            transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .jury-card:hover {
+            background-color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(30, 32, 51, 0.06);
+        }
+        .jury-num-badge {
+            width: 34px;
+            height: 34px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background-color: rgba(90, 133, 3, 0.12);
+            color: #5A8503;
+            font-size: 13px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .jury-text {
+            color: #1E2033;
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1.45;
         }
         @media (max-width: 767px) {
             .timeline-line, .timeline-progress, .timeline-ball {
@@ -433,116 +501,112 @@
     </div>
 
     <!-- What Participants Get -->
-    <div class="col-12 mt-5 pt-4" style="border-top: 1px solid #E5E7EB;">
-        <div class="text-center mb-4">
+    <div class="col-12 mt-5 pt-5" style="border-top: 1px solid #E5E7EB;">
+        <div class="text-center mb-5">
+            <span class="ps-20px pe-20px pt-5px pb-5px mb-12px text-uppercase fs-12 ls-1px fw-700 border-radius-100px d-inline-block" style="background-color: #EEF2FF; color: #1E3A8A;">Benefits &amp; Support</span>
             <h3 class="fw-700 ls-minus-1px mb-10px" style="color: #1E2033;">What Participants Get</h3>
-            <p class="mb-0" style="color: #6B7280;">Structured support, mentorship, and direct investor access for promising ventures</p>
+            <p class="mb-0" style="color: #6B7280; max-width: 620px; margin: 0 auto;">Structured support, mentorship, and direct investor access for promising ventures</p>
         </div>
-        <div class="row row-cols-1 row-cols-md-2 g-4">
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
             <div class="col">
-                <div class="structure-info-card">
-                    <div class="d-flex align-items-start">
-                        <i class="bi bi-building-check fs-22 me-15px mt-1" style="color: #1E3A8A;"></i>
-                        <p class="mb-0" style="color: #4B5563; font-size: 15px; line-height: 1.6;">One year of free incubation support for selected startups, which can be extended into a second and third year based on performance.</p>
-                    </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon-box"><i class="bi bi-building-check"></i></div>
+                    <h4 class="benefit-title alt-font">Incubation Support</h4>
+                    <p class="benefit-desc">One year of free incubation support for selected startups, which can be extended into a second and third year based on performance.</p>
                 </div>
             </div>
             <div class="col">
-                <div class="structure-info-card">
-                    <div class="d-flex align-items-start">
-                        <i class="bi bi-people fs-22 me-15px mt-1" style="color: #1E3A8A;"></i>
-                        <p class="mb-0" style="color: #4B5563; font-size: 15px; line-height: 1.6;">Structured mentorship from experienced founders, investors, industry professionals and domain experts—covering product development, customer validation, execution strategy, financial planning, team building and funding readiness.</p>
-                    </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon-box"><i class="bi bi-people"></i></div>
+                    <h4 class="benefit-title alt-font">Structured Mentorship</h4>
+                    <p class="benefit-desc">Structured mentorship from experienced founders, investors, industry professionals and domain experts—covering product, validation, execution, finance, team building and funding readiness.</p>
                 </div>
             </div>
             <div class="col">
-                <div class="structure-info-card">
-                    <div class="d-flex align-items-start">
-                        <i class="bi bi-mic fs-22 me-15px mt-1" style="color: #1E3A8A;"></i>
-                        <p class="mb-0" style="color: #4B5563; font-size: 15px; line-height: 1.6;">Master sessions on pitching, storytelling and investor communication, plus practice pitches with mentors.</p>
-                    </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon-box"><i class="bi bi-mic"></i></div>
+                    <h4 class="benefit-title alt-font">Master Sessions &amp; Practice Pitches</h4>
+                    <p class="benefit-desc">Master sessions on pitching, storytelling and investor communication, plus practice pitches with mentors.</p>
                 </div>
             </div>
             <div class="col">
-                <div class="structure-info-card">
-                    <div class="d-flex align-items-start">
-                        <i class="bi bi-graph-up-arrow fs-22 me-15px mt-1" style="color: #1E3A8A;"></i>
-                        <p class="mb-0" style="color: #4B5563; font-size: 15px; line-height: 1.6;">A chance to pitch live before venture capitalists, angel investors and industry leaders at KGP FORGE Demo Day 2027, with one-to-one investor meetings.</p>
-                    </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon-box"><i class="bi bi-graph-up-arrow"></i></div>
+                    <h4 class="benefit-title alt-font">Live Pitch at Demo Day</h4>
+                    <p class="benefit-desc">A chance to pitch live before venture capitalists, angel investors and industry leaders at KGP FORGE Demo Day 2027, with one-to-one investor meetings.</p>
                 </div>
             </div>
             <div class="col">
-                <div class="structure-info-card">
-                    <div class="d-flex align-items-start">
-                        <i class="bi bi-airplane fs-22 me-15px mt-1" style="color: #1E3A8A;"></i>
-                        <p class="mb-0" style="color: #4B5563; font-size: 15px; line-height: 1.6;">Travel support for the top 15 teams to attend the in-person finale.</p>
-                    </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon-box"><i class="bi bi-airplane"></i></div>
+                    <h4 class="benefit-title alt-font">Finale Travel Support</h4>
+                    <p class="benefit-desc">Travel support for the top 15 teams to attend the in-person finale.</p>
                 </div>
             </div>
             <div class="col">
-                <div class="structure-info-card">
-                    <div class="d-flex align-items-start">
-                        <i class="bi bi-diagram-3 fs-22 me-15px mt-1" style="color: #1E3A8A;"></i>
-                        <p class="mb-0" style="color: #4B5563; font-size: 15px; line-height: 1.6;">Connections to funding opportunities, grants, pilot projects, industry partners and the IIT Kharagpur alumni network.</p>
-                    </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon-box"><i class="bi bi-diagram-3"></i></div>
+                    <h4 class="benefit-title alt-font">Funding &amp; Alumni Network</h4>
+                    <p class="benefit-desc">Connections to funding opportunities, grants, pilot projects, industry partners and the IIT Kharagpur alumni network.</p>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- What the Jury Looks For -->
-    <div class="col-12 mt-5 pt-4" style="border-top: 1px solid #E5E7EB;">
-        <div class="text-center mb-4">
+    <div class="col-12 mt-5 pt-5" style="border-top: 1px solid #E5E7EB;">
+        <div class="text-center mb-5">
+            <span class="ps-20px pe-20px pt-5px pb-5px mb-12px text-uppercase fs-12 ls-1px fw-700 border-radius-100px d-inline-block" style="background-color: rgba(90, 133, 3, 0.12); color: #5A8503;">Evaluation Criteria</span>
             <h3 class="fw-700 ls-minus-1px mb-10px" style="color: #1E2033;">What the Jury Looks For</h3>
-            <p class="mb-0" style="color: #6B7280;">Key evaluation criteria assessed across preliminary screening, mentorship reviews and the Grand Finale</p>
+            <p class="mb-0" style="color: #6B7280; max-width: 650px; margin: 0 auto;">Key evaluation criteria assessed across preliminary screening, mentorship reviews and the Grand Finale</p>
         </div>
         <div class="row row-cols-1 row-cols-md-2 g-3">
             <div class="col">
-                <div class="d-flex align-items-center p-3 border-radius-6px" style="background-color: #F8F9FA; border: 1px solid #E5E7EB;">
-                    <i class="fa-solid fa-circle-check me-12px" style="color: #5A8503;"></i>
-                    <span style="color: #1E2033; font-weight: 500;">Relevance of the problem and strength of the solution</span>
+                <div class="jury-card">
+                    <span class="jury-num-badge">01</span>
+                    <span class="jury-text">Relevance of the problem and strength of the solution</span>
                 </div>
             </div>
             <div class="col">
-                <div class="d-flex align-items-center p-3 border-radius-6px" style="background-color: #F8F9FA; border: 1px solid #E5E7EB;">
-                    <i class="fa-solid fa-circle-check me-12px" style="color: #5A8503;"></i>
-                    <span style="color: #1E2033; font-weight: 500;">Product development and technical implementation</span>
+                <div class="jury-card">
+                    <span class="jury-num-badge">02</span>
+                    <span class="jury-text">Product development and technical implementation</span>
                 </div>
             </div>
             <div class="col">
-                <div class="d-flex align-items-center p-3 border-radius-6px" style="background-color: #F8F9FA; border: 1px solid #E5E7EB;">
-                    <i class="fa-solid fa-circle-check me-12px" style="color: #5A8503;"></i>
-                    <span style="color: #1E2033; font-weight: 500;">Customer discovery and market validation</span>
+                <div class="jury-card">
+                    <span class="jury-num-badge">03</span>
+                    <span class="jury-text">Customer discovery and market validation</span>
                 </div>
             </div>
             <div class="col">
-                <div class="d-flex align-items-center p-3 border-radius-6px" style="background-color: #F8F9FA; border: 1px solid #E5E7EB;">
-                    <i class="fa-solid fa-circle-check me-12px" style="color: #5A8503;"></i>
-                    <span style="color: #1E2033; font-weight: 500;">Actual progress and ability to execute</span>
+                <div class="jury-card">
+                    <span class="jury-num-badge">04</span>
+                    <span class="jury-text">Actual progress and ability to execute</span>
                 </div>
             </div>
             <div class="col">
-                <div class="d-flex align-items-center p-3 border-radius-6px" style="background-color: #F8F9FA; border: 1px solid #E5E7EB;">
-                    <i class="fa-solid fa-circle-check me-12px" style="color: #5A8503;"></i>
-                    <span style="color: #1E2033; font-weight: 500;">Founding team strength</span>
+                <div class="jury-card">
+                    <span class="jury-num-badge">05</span>
+                    <span class="jury-text">Founding team strength</span>
                 </div>
             </div>
             <div class="col">
-                <div class="d-flex align-items-center p-3 border-radius-6px" style="background-color: #F8F9FA; border: 1px solid #E5E7EB;">
-                    <i class="fa-solid fa-circle-check me-12px" style="color: #5A8503;"></i>
-                    <span style="color: #1E2033; font-weight: 500;">Revenue potential and financial planning</span>
+                <div class="jury-card">
+                    <span class="jury-num-badge">06</span>
+                    <span class="jury-text">Revenue potential and financial planning</span>
                 </div>
             </div>
             <div class="col">
-                <div class="d-flex align-items-center p-3 border-radius-6px" style="background-color: #F8F9FA; border: 1px solid #E5E7EB;">
-                    <i class="fa-solid fa-circle-check me-12px" style="color: #5A8503;"></i>
-                    <span style="color: #1E2033; font-weight: 500;">Scalability, commercialisation and long-term sustainability</span>
+                <div class="jury-card">
+                    <span class="jury-num-badge">07</span>
+                    <span class="jury-text">Scalability, commercialisation and long-term sustainability</span>
                 </div>
             </div>
             <div class="col">
-                <div class="d-flex align-items-center p-3 border-radius-6px" style="background-color: #F8F9FA; border: 1px solid #E5E7EB;">
-                    <i class="fa-solid fa-circle-check me-12px" style="color: #5A8503;"></i>
-                    <span style="color: #1E2033; font-weight: 500;">Pitching ability and readiness for investors</span>
+                <div class="jury-card">
+                    <span class="jury-num-badge">08</span>
+                    <span class="jury-text">Pitching ability and readiness for investors</span>
                 </div>
             </div>
         </div>
