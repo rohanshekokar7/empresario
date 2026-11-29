@@ -50,7 +50,7 @@ function sendOTP(e) {
       to: email,
       subject: subject,
       body: body,
-      replyTo: "Empresario2026@ecell-iitkgp.org",
+      replyTo: "Empresario2027@ecell-iitkgp.org",
       name: "Empresario - E-Cell IIT Kharagpur"
     });
 
