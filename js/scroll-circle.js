@@ -117,7 +117,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         graphic.classList.remove('active');
                     }
                 });
-            });
+            }, { passive: true });
 
             // Trigger scroll once to set initial state
             window.dispatchEvent(new Event('scroll'));
