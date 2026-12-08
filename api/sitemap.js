@@ -5,6 +5,7 @@ const BASE_URL = "https://www.empresario.ecell-iitkgp.co.in";
 
 const EXCLUDED_FILES = new Set(["coming-soon.html", "game.html"]);
 const EXCLUDED_PREFIXES = ["old_", "temp_"];
+const VERIFICATION_FILE_REGEX = /^google[a-f0-9]+\.html$/i;
 const EXCLUDED_ROUTE_REGEX =
   /(^|\/)(admin|auth|login|logout|api|private|dashboard|internal|draft)(\/|\.|$|-|_)/i;
 const NOINDEX_REGEX =
@@ -45,6 +46,7 @@ function buildSitemapEntries(rootDir) {
     if (!file.endsWith(".html")) continue;
     if (EXCLUDED_FILES.has(file)) continue;
     if (EXCLUDED_PREFIXES.some((prefix) => file.startsWith(prefix))) continue;
+    if (VERIFICATION_FILE_REGEX.test(file)) continue;
     if (EXCLUDED_ROUTE_REGEX.test(file)) continue;
 
     const fullPath = path.join(rootDir, file);

@@ -28,6 +28,7 @@ EXCLUDED_FILES = {
 }
 
 EXCLUDED_FILE_PREFIXES = ("old_", "temp_")
+VERIFICATION_FILE_REGEX = re.compile(r"^google[a-f0-9]+\.html$", re.IGNORECASE)
 
 EXCLUDED_ROUTE_REGEX = re.compile(
     r"(^|/)(admin|auth|login|logout|api|private|dashboard|internal|draft)(/|\.|$|-|_)",
@@ -68,6 +69,8 @@ def is_excluded_path(rel_path: str, html_content: str) -> bool:
     """Return True if the path or HTML metadata marks the route as non-indexable."""
     filename = os.path.basename(rel_path)
     if filename in EXCLUDED_FILES or filename.startswith(EXCLUDED_FILE_PREFIXES):
+        return True
+    if VERIFICATION_FILE_REGEX.match(filename):
         return True
     if EXCLUDED_ROUTE_REGEX.search(rel_path):
         return True
