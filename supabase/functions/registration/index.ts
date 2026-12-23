@@ -259,6 +259,18 @@ async function handleSaveRegistration(
     return textResponse("Registration failed: " + error.message, 500);
   }
 
+  // Optional real-time sync to Google Sheets via Apps Script Web App webhook
+  if (!isDraft) {
+    const sheetWebhookUrl = Deno.env.get("GOOGLE_SHEET_WEBHOOK_URL");
+    if (sheetWebhookUrl) {
+      await fetch(sheetWebhookUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(row),
+      }).catch((e) => console.warn("Google Sheet webhook sync failed:", e));
+    }
+  }
+
   return textResponse(isDraft ? "PRESAVED" : "OK");
 }
 
