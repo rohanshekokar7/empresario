@@ -644,9 +644,17 @@
           </div>
         </form>
       </div>
+      <script src="js/supabase-config.js"></script>
       <script>
-        const scriptURL =
-          "https://script.google.com/macros/s/AKfycbydeSUhxPmlH-OLsZW1yBUszPndmJ1UgNXEQhR0s-Q0uh5iRqseh-dTyIS8os5MkAkcbQ/exec";
+        function getRegistrationEndpoint() {
+          const url = window.EMPRESARIO_BACKEND?.getFunctionUrl("registration");
+          if (!url) {
+            throw new Error(
+              "Supabase backend URL is not configured yet. Update js/supabase-config.js with your Supabase Project URL."
+            );
+          }
+          return url;
+        }
 
         function createParticles() {
           const particlesContainer = document.getElementById("particles");
@@ -692,7 +700,7 @@
           payload.submittedAt = new Date().toISOString();
 
           try {
-            const res = await fetch(scriptURL, {
+            const res = await fetch(getRegistrationEndpoint(), {
               method: "POST",
               mode: "cors",
               headers: {
@@ -701,11 +709,11 @@
               body: new URLSearchParams({ action: "register", ...payload }),
             });
 
+            const text = await res.text();
             if (!res.ok) {
-              throw new Error(`HTTP error! status: ${res.status}`);
+              throw new Error(text || `HTTP error! status: ${res.status}`);
             }
 
-            const text = await res.text();
             console.log("Register response:", text);
             if (text.trim().toLowerCase() === "ok") {
               const formEl = document.getElementById("regForm");
@@ -720,27 +728,9 @@
             }
           } catch (err) {
             console.error("Backend submission error:", err);
-            // Fallback via no-cors to avoid CORS edge failures (server must accept)
-            try {
-              const fallbackRes = await fetch(scriptURL, {
-                method: "POST",
-                mode: "no-cors",
-                headers: {
-                  "Content-Type": "application/x-www-form-urlencoded",
-                },
-                body: new URLSearchParams({ action: "register", ...payload }),
-              });
-              // With no-cors we can't read body; assume success if no exception
-              const formEl = document.getElementById("regForm");
-              formEl.innerHTML = "";
-              formEl.appendChild(successMessage);
-              successMessage.style.display = "block";
-              successMessage.scrollIntoView({ behavior: "smooth" });
-            } catch (fallbackErr) {
-              alert("Network / server error: " + fallbackErr.message + ". Please try again.");
-              submitBtn.disabled = false;
-              submitBtn.innerHTML = originalBtnText;
-            }
+            alert("Submission error: " + err.message + ". Please try again.");
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalBtnText;
           }
         });
 
@@ -784,7 +774,7 @@
           }
 
           try {
-            const res = await fetch(scriptURL, {
+            const res = await fetch(getRegistrationEndpoint(), {
               method: "POST",
               mode: "cors",
               headers: {
@@ -796,16 +786,16 @@
               }),
             });
 
+            const text = await res.text();
             if (!res.ok) {
-              throw new Error(`HTTP error! status: ${res.status}`);
+              throw new Error(text || `HTTP error! status: ${res.status}`);
             }
 
-            const text = await res.text();
             console.log("OTP Response:", text);
             if (text === "OTP sent") {
               otpSection.classList.remove("hidden");
               otpSent = true;
-              alert("Here is your OTP for Early Birds access to Empresario (valid for 5 minutes).");
+              alert("OTP sent! Please check your email inbox (valid for 5 minutes).");
             } else {
               alert("Server response: " + text);
             }
@@ -844,7 +834,7 @@
           nextBtn.innerHTML = "Verifying...";
 
           try {
-            const res = await fetch(scriptURL, {
+            const res = await fetch(getRegistrationEndpoint(), {
               method: "POST",
               mode: "cors",
               headers: {
@@ -857,11 +847,10 @@
               }),
             });
 
-            if (!res.ok) {
-              throw new Error(`HTTP error! status: ${res.status}`);
-            }
-
             const text = await res.text();
+            if (!res.ok) {
+              throw new Error(text || `HTTP error! status: ${res.status}`);
+            }
             if (text === "OTP valid") {
               otpVerified = true;
               // Advance to step 2 (removed early presave to keep verification token for final submit)

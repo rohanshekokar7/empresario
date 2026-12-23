@@ -1,0 +1,7 @@
+project_id = "empresario"
+
+[functions.registration]
+verify_jwt = false
+
+[functions.contact]
+verify_jwt = false
